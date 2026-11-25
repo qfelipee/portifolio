@@ -1,18 +1,23 @@
 import { FaExternalLinkAlt } from 'react-icons/fa'
 import Carrossel from './Carrossel'
 
-function ProjetoCard({ titulo, contexto, descricao, tecnologias, imagens = [], ampliavel = true, demo, obs }) {
+function ProjetoCard({ indice = 0, titulo, contexto, descricao, tecnologias, imagens = [], ampliavel = true, demo, obs }) {
   const temMidia = imagens.length > 0
+  const numero = String(indice + 1).padStart(2, '0')
 
   return (
-    <article className={`projeto-card${temMidia ? '' : ' projeto-card--texto'}`}>
+    <article
+      className={`projeto-card spot${temMidia ? '' : ' projeto-card--texto'}`}
+      style={{ '--i': indice }}
+    >
       {temMidia && <Carrossel imagens={imagens} titulo={titulo} ampliavel={ampliavel} />}
 
       <div className="projeto-info">
         <div className="projeto-cabecalho">
-          <h3>{titulo}</h3>
+          <span className="projeto-numero" aria-hidden="true">{numero}</span>
           {contexto && <span className="pill">{contexto}</span>}
         </div>
+        <h3>{titulo}</h3>
 
         <p className="projeto-descricao">{descricao}</p>
 

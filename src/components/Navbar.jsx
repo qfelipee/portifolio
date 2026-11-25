@@ -70,7 +70,10 @@ function Navbar() {
   return (
     <header className={`navbar${rolou ? ' rolou' : ''}`}>
       <div className="navbar-marca">
-        <a className="navbar-logo" href="#">Felipe</a>
+        <a className="navbar-logo" href="#" aria-label="Felipe Ferraz, voltar ao início">
+          <span className="logo-marca" aria-hidden="true">FF</span>
+          <span className="navbar-nome">Felipe Ferraz</span>
+        </a>
         <BotaoCurriculo className="btn btn-outline btn-sm" label="Currículo" />
       </div>
 

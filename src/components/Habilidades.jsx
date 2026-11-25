@@ -1,67 +1,28 @@
-import {
-  FaReact, FaJs, FaJava, FaPlug, FaCloud, FaAws, FaDocker,
-  FaGitAlt, FaSyncAlt, FaToggleOn, FaCubes, FaPuzzlePiece,
-  FaDatabase, FaServer, FaPython, FaNode,
-} from 'react-icons/fa'
-import { SiSpringboot, SiTypescript, SiPostgresql, SiMysql } from 'react-icons/si'
-
-
-const grupos = [
-  {
-    titulo: 'Front-end',
-    itens: [
-      { nome: 'React', icone: FaReact },
-      { nome: 'JavaScript', icone: FaJs },
-      { nome: 'TypeScript', icone: SiTypescript },
-    ],
-  },
-  {
-    titulo: 'Back-end e servidores',
-    itens: [
-      { nome: 'Java', icone: FaJava },
-      { nome: 'Spring Boot', icone: SiSpringboot },
-      { nome: 'API REST', icone: FaPlug },
-      { nome: 'WebLogic', icone: FaServer },
-      { nome: 'Python', icone: FaPython },
-      { nome: 'Node.js', icone: FaNode },
-    ],
-  },
-  {
-    titulo: 'Cloud e DevOps',
-    itens: [
-      { nome: 'Azure DevOps', icone: FaCloud },
-      { nome: 'AWS EC2', icone: FaAws },
-      { nome: 'CI/CD (pipeline)', icone: FaSyncAlt },
-      { nome: 'Docker', icone: FaDocker },
-      { nome: 'Feature Flag', icone: FaToggleOn },
-      { nome: 'Git', icone: FaGitAlt },
-    ],
-  },
-  {
-    titulo: 'Arquitetura',
-    itens: [
-      { nome: 'Microsserviços', icone: FaCubes },
-      { nome: 'Micro front-ends', icone: FaPuzzlePiece },
-    ],
-  },
-  {
-    titulo: 'Bancos de dados',
-    itens: [
-      { nome: 'SQL', icone: SiMysql },
-      { nome: 'Oracle SQL', icone: FaDatabase },
-      { nome: 'PostgreSQL', icone: SiPostgresql },
-    ],
-  },
-]
+import TituloSecao from './TituloSecao'
+import { grupos } from '../dados/habilidades'
 
 function Habilidades() {
   return (
     <section id="habilidades">
-      <h2>Hard Skills</h2>
-      <div className="skills-grupos">
-        {grupos.map((g) => (
-          <div key={g.titulo}>
-            <h3>{g.titulo}</h3>
+      <TituloSecao
+        numero="03"
+        rotulo="hard skills"
+        titulo="Hard Skills"
+        descricao="Meu foco é a stack de back-end por inteiro: servidores e APIs, arquitetura, cloud e DevOps e bancos de dados. O front-end entra como complemento."
+      />
+      <div className="skills-grupos stagger">
+        {grupos.map((g, i) => (
+          <div
+            key={g.titulo}
+            className={`skills-card spot${g.foco ? ' skills-card--foco' : ''}`}
+            style={{ '--i': i }}
+          >
+            <div className="skills-card-topo">
+              <h3>{g.titulo}</h3>
+              <span className={`pill${g.foco ? '' : ' pill-neutra'}`}>
+                {g.foco ? 'Foco' : 'Complementar'}
+              </span>
+            </div>
             <ul className="skills">
               {g.itens.map((item) => {
                 const Icone = item.icone

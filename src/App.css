@@ -3,41 +3,50 @@
    ===================================================================== */
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 4.5rem;
+  scroll-padding-top: 6rem;
+}
+
+/* o fundo quadriculado do hero usa 100vw; isso evita rolagem lateral */
+body {
+  overflow-x: clip;
 }
 
 /* =====================================================================
-   Navbar
+   Navbar (barra flutuante)
    ===================================================================== */
 .navbar {
   position: sticky;
-  top: 0;
+  top: 0.75rem;
   z-index: 100;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  /* alinha o logo com a borda esquerda do conteúdo das seções */
-  padding: 0.8rem max(1.25rem, calc((100% - var(--largura)) / 2 + 1.5rem));
+  width: min(calc(100% - 1.5rem), calc(var(--largura) - 1rem));
+  margin: 0.75rem auto 0;
+  padding: 0.5rem 0.5rem 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 16px;
   background: var(--nav-bg);
-  backdrop-filter: blur(10px) saturate(1.2);
-  border-bottom: 1px solid var(--border);
-  transition: border-color 0.2s, box-shadow 0.2s;
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  transition: border-color 0.25s, box-shadow 0.25s;
 }
 
 .navbar.rolou {
-  border-bottom-color: var(--border-strong);
-  box-shadow: 0 8px 24px -14px rgba(0, 0, 0, 0.5);
+  border-color: var(--border-strong);
+  box-shadow: var(--sombra);
 }
 
 /* barra de progresso de leitura (só onde o navegador suporta) */
 .navbar::after {
   content: '';
   position: absolute;
-  left: 0;
+  left: 16px;
+  right: 16px;
   bottom: -1px;
-  width: 100%;
   height: 2px;
+  border-radius: 2px;
   background: var(--accent);
   transform: scaleX(0);
   transform-origin: left;
@@ -59,14 +68,31 @@ html {
 .navbar-marca {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.9rem;
 }
 
 .navbar-logo {
-  font-weight: 800;
-  letter-spacing: -0.01em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
   color: var(--text);
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.01em;
   text-decoration: none;
+}
+
+.logo-marca {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 9px;
+  background: var(--accent-bg);
+  color: var(--on-accent);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0;
 }
 
 .navbar-nav {
@@ -75,65 +101,52 @@ html {
 
 .navbar-links {
   display: flex;
-  gap: 1.75rem;
+  gap: 0.15rem;
   list-style: none;
 }
 
 .navbar-links a {
-  position: relative;
-  padding: 0.35rem 0;
+  display: block;
+  padding: 0.45rem 0.8rem;
+  border-radius: 10px;
   color: var(--muted);
-  font-size: 0.95rem;
-  font-weight: 600;
+  font-size: 0.9rem;
+  font-weight: 500;
   text-decoration: none;
-  transition: color 0.2s;
+  transition: color 0.2s, background 0.2s;
 }
 
-.navbar-links a::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -2px;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--accent);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.25s ease;
-}
-
-.navbar-links a:hover,
-.navbar-links a[aria-current='true'] {
+.navbar-links a:hover {
   color: var(--text);
 }
 
-.navbar-links a[aria-current='true']::after {
-  transform: scaleX(1);
+.navbar-links a[aria-current='true'] {
+  background: var(--accent-soft);
+  color: var(--text);
 }
 
 .navbar-acoes {
   display: flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: 0.15rem;
 }
 
 .icone-btn {
   display: grid;
   place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 2.4rem;
+  height: 2.4rem;
   border: 0;
-  border-radius: 8px;
+  border-radius: 10px;
   background: none;
   color: var(--text);
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   cursor: pointer;
   transition: background 0.2s;
 }
 
 .icone-btn:hover {
-  background: var(--border);
+  background: var(--surface-2);
 }
 
 .navbar-toggle {
@@ -147,37 +160,45 @@ html {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  padding: 0.8rem 1.6rem;
-  border: 2px solid var(--accent);
-  border-radius: var(--radius);
-  background: var(--accent);
-  color: #fff;
+  gap: 0.55rem;
+  padding: 0.85rem 1.4rem;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: var(--accent-bg);
+  color: var(--on-accent);
+  font-size: 0.95rem;
   font-weight: 600;
   line-height: 1.2;
   text-decoration: none;
   cursor: pointer;
-  transition: background 0.2s, color 0.2s, transform 0.2s;
+  transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.2s, box-shadow 0.2s;
 }
 
 .btn:hover {
+  background: var(--accent-bg-hover);
   transform: translateY(-1px);
+  box-shadow: 0 12px 28px -12px var(--glow);
+}
+
+:root[data-theme='light'] .btn:not(.btn-outline) {
+  border-color: rgba(18, 20, 23, 0.12);
 }
 
 .btn-outline {
+  border-color: var(--border-strong);
   background: transparent;
-  color: var(--accent);
+  color: var(--text);
 }
 
 .btn-outline:hover {
-  background: var(--accent);
-  color: #fff;
+  border-color: var(--accent-borda);
+  background: var(--surface-2);
+  box-shadow: none;
 }
 
 .btn-sm {
-  padding: 0.25rem 0.8rem;
-  border-width: 1.5px;
-  border-radius: 8px;
+  padding: 0.45rem 0.85rem;
+  border-radius: 10px;
   font-size: 0.85rem;
 }
 
@@ -187,57 +208,191 @@ html {
 .hero {
   position: relative;
   isolation: isolate;
-  min-height: calc(100vh - 3.75rem);
-  min-height: calc(100svh - 3.75rem);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  gap: 1.25rem;
-  padding-block: 3rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+  min-height: calc(100vh - 4.5rem);
+  min-height: calc(100svh - 4.5rem);
+  padding-block: 4rem;
 }
 
+/* fundo quadriculado, ocupando a largura toda da tela */
 .hero::before {
   content: '';
   position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: radial-gradient(ellipse closest-side at 30% 50%, var(--glow), transparent);
+  top: -6rem;
+  bottom: 0;
+  left: 50%;
+  z-index: -2;
+  width: 100vw;
+  transform: translateX(-50%);
+  background-image:
+    linear-gradient(var(--grade) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grade) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 65% 60% at 50% 40%, #000 25%, transparent 75%);
+  mask-image: radial-gradient(ellipse 65% 60% at 50% 40%, #000 25%, transparent 75%);
   pointer-events: none;
 }
 
-.hero-tag {
-  color: var(--accent);
-  font-weight: 600;
+/* brilho atrás do terminal */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 10% -10% 10% 40%;
+  z-index: -1;
+  background: radial-gradient(closest-side, var(--glow), transparent);
+  filter: blur(20px);
+  pointer-events: none;
+}
+
+.hero-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.35rem 0.85rem 0.35rem 0.7rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.ponto-vivo {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--verde);
+}
+
+.ponto-vivo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--verde);
+  animation: onda 2s ease-out infinite;
+}
+
+@keyframes onda {
+  to {
+    opacity: 0;
+    transform: scale(2.8);
+  }
 }
 
 .hero h1 {
-  max-width: 20ch;
-  font-size: clamp(2.25rem, 6.2vw, 4.25rem);
-  font-weight: 800;
-  line-height: 1.08;
+  margin-top: 1.5rem;
+  font-size: clamp(2.4rem, 5.4vw, 4.4rem);
+  font-weight: 700;
+  line-height: 1.04;
   letter-spacing: -0.025em;
 }
 
+.hero-destaque {
+  color: var(--accent);
+}
+
 .hero-sub {
-  max-width: 52ch;
+  max-width: 50ch;
+  margin-top: 1.4rem;
   color: var(--muted);
-  font-size: clamp(1rem, 2vw, 1.15rem);
+  font-size: clamp(1.02rem, 1.6vw, 1.15rem);
 }
 
 .hero-acoes {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-top: 0.5rem;
+  margin-top: 2.25rem;
+}
+
+/* ---- terminal (sempre escuro, nos dois temas) ---- */
+.terminal {
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--terminal-bg);
+  box-shadow: var(--sombra), 0 0 0 6px var(--accent-soft);
+  color: #c9ced6;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+.terminal-barra {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.terminal-barra span {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #ff5f57;
+}
+
+.terminal-barra span:nth-child(2) {
+  background: #febc2e;
+}
+
+.terminal-barra span:nth-child(3) {
+  background: #28c840;
+}
+
+.terminal-barra p {
+  flex: 1;
+  margin-right: 47px; /* compensa as bolinhas para centralizar */
+  color: #6c737d;
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+.terminal-corpo {
+  padding: 1.25rem 1.4rem 1.6rem;
+}
+
+.terminal-corpo .saida {
+  margin-bottom: 0.9rem;
+  color: #f1f3f5;
+}
+
+.terminal-corpo .saida:last-child {
+  margin-bottom: 0;
+}
+
+.prompt {
+  color: #b6f36a;
+}
+
+.token-a {
+  color: #f5a97f;
+}
+
+.token-b {
+  color: #7dd3fc;
+}
+
+.token-c {
+  color: #c4b5fd;
 }
 
 /* efeito de digitação */
 .cursor {
   margin-left: 0.04em;
   color: var(--accent);
-  font-weight: 300;
   animation: piscar 1s steps(1) infinite;
+}
+
+.terminal .cursor {
+  color: #b6f36a;
 }
 
 .digitando-resto {
@@ -251,120 +406,482 @@ html {
 }
 
 /* =====================================================================
-   Títulos das seções (hierarquia: h2 de seção > h3 de item)
+   Cabeçalho das seções
    ===================================================================== */
-section h2 {
-  margin-bottom: 2rem;
-  font-size: clamp(1.75rem, 4vw, 2.25rem);
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+.secao-cabecalho {
+  margin-bottom: clamp(2rem, 4vw, 3rem);
 }
 
-section h2::after {
+.secao-rotulo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+}
+
+.secao-rotulo span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--subtle);
+}
+
+.secao-rotulo span::after {
   content: '';
-  display: block;
-  width: 40px;
-  height: 4px;
+  width: 24px;
+  height: 1px;
+  background: currentColor;
+}
+
+.secao-cabecalho h2 {
   margin-top: 0.6rem;
-  border-radius: 2px;
-  background: var(--accent);
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.secao-descricao {
+  max-width: 56ch;
+  margin-top: 0.9rem;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.reveal-visivel .secao-cabecalho > * {
+  animation: subir 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+.reveal-visivel .secao-cabecalho > :nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.reveal-visivel .secao-cabecalho > :nth-child(3) {
+  animation-delay: 0.16s;
 }
 
 /* =====================================================================
-   Entrada suave das seções ao rolar (uma vez só)
+   Animações de entrada (uma vez só, quando a seção aparece)
+   - .reveal: a seção inteira aparece
+   - .stagger: os filhos entram em cascata, na ordem de --i
    ===================================================================== */
 .reveal {
   opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 0.55s ease, transform 0.55s ease;
+  transition: opacity 0.6s ease;
 }
 
 .reveal-visivel {
   opacity: 1;
+}
+
+.reveal:not(.reveal-visivel) .stagger > *,
+.reveal:not(.reveal-visivel) .secao-cabecalho > * {
+  opacity: 0;
+}
+
+.reveal-visivel .stagger > * {
+  animation: subir 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 90ms + 150ms);
+}
+
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+}
+
+/* =====================================================================
+   Brilho que segue o mouse (.spot): a posição vem do App.jsx (--mx/--my)
+   ===================================================================== */
+@property --spot-cor {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
+.spot {
+  --spot-cor: transparent;
+  background-image: radial-gradient(
+    480px circle at var(--mx, 50%) var(--my, 50%),
+    var(--spot-cor),
+    transparent 45%
+  );
+}
+
+/* =====================================================================
+   Pills (contexto, duração, foco)
+   ===================================================================== */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--accent-borda);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.pill-ativo {
+  gap: 6px;
+  border-color: transparent;
+  background: var(--verde-soft);
+  color: var(--verde);
+}
+
+.pill-ativo::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: pulsar 1.8s ease-in-out infinite;
+}
+
+@keyframes pulsar {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* =====================================================================
+   Faixa da stack (rolagem infinita abaixo do hero)
+   ===================================================================== */
+.faixa {
+  overflow: hidden;
+  padding: 1.1rem 0;
+  border-block: 1px solid var(--border);
+  background: var(--surface);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+.faixa-trilho {
+  display: flex;
+  width: max-content;
+  animation: rolar 50s linear infinite;
+}
+
+.faixa:hover .faixa-trilho {
+  animation-play-state: paused;
+}
+
+.faixa-lista {
+  display: flex;
+  list-style: none;
+}
+
+.faixa-lista li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0 1.75rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.faixa-lista li::after {
+  content: '✦';
+  position: absolute;
+  right: -0.3rem;
+  color: var(--subtle);
+  font-size: 0.6rem;
+}
+
+.faixa-lista svg {
+  color: var(--accent);
+  font-size: 1.1rem;
+}
+
+@keyframes rolar {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* =====================================================================
+   Sobre (grade "bento")
+   ===================================================================== */
+.bento {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.tile {
+  margin: 0;
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background-color: var(--surface);
+}
+
+.tile-rotulo,
+.tile-fatos dt {
+  color: var(--subtle);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* foto: coluna 1, ocupando as duas primeiras linhas */
+.tile-foto {
+  position: relative;
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  min-height: 320px;
+  padding: 0;
+  overflow: hidden;
+}
+
+.tile-foto img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.tile-foto figcaption {
+  position: absolute;
+  left: 0.85rem;
+  bottom: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.35rem 0.8rem 0.35rem 0.7rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(10, 12, 15, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #edeef0;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.tile-bio {
+  grid-column: 2 / -1;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.tile-bio p {
+  max-width: 72ch;
+  color: var(--muted);
+  font-size: 1.02rem;
+  line-height: 1.75;
+}
+
+.tile-bio p:first-child {
+  color: var(--text);
+  font-size: 1.12rem;
+}
+
+.tile-bio p + p {
+  margin-top: 1rem;
+}
+
+.tile-numero {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 150px;
+}
+
+.tile-numero strong {
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 5vw, 3.75rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.tile-numero > span {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.tile-foco {
+  grid-column: 1 / span 2;
+}
+
+.tile-foco ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-top: 1rem;
+  list-style: none;
+}
+
+.tile-foco li {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-2);
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.tile-foco li svg {
+  flex: none;
+  color: var(--accent);
+}
+
+.tile-fatos {
+  grid-column: 3 / -1;
+  display: grid;
+  align-content: center;
+  gap: 0.9rem;
+}
+
+.tile-fatos div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px dashed var(--border-strong);
+}
+
+.tile-fatos div:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.tile-fatos dd {
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: right;
+}
+
+/* =====================================================================
+   Trajetória (trilha horizontal; vira vertical no celular)
+   ===================================================================== */
+.trilha {
+  position: relative;
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 1rem;
+  list-style: none;
+}
+
+/* linha que "se desenha" quando a seção aparece */
+.trilha::before {
+  content: '';
+  position: absolute;
+  top: 1.25rem;
+  left: 1.25rem;
+  right: 1.25rem;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--border-strong), var(--accent) 72%, transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.4s cubic-bezier(0.65, 0, 0.35, 1) 0.3s;
+}
+
+.reveal-visivel .trilha::before {
   transform: none;
 }
 
-/* =====================================================================
-   Sobre
-   ===================================================================== */
-.sobre-grid {
+.trilha-etapa {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.trilha-no {
+  position: relative;
+  z-index: 1;
+  flex: none;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 2.5rem;
-  align-items: start;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--accent-borda);
+  border-radius: 50%;
+  background: var(--bg);
+  box-shadow: 0 0 0 6px var(--bg);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
 }
 
-.sobre-texto p {
-  max-width: 62ch;
-  color: var(--muted);
-  font-size: 1.05rem;
-  line-height: 1.7;
+.trilha-etapa--atual .trilha-no {
+  border-color: transparent;
+  background: var(--accent-bg);
+  color: var(--on-accent);
 }
 
-.sobre-texto p + p {
-  margin-top: 1.1rem;
+.trilha-etapa--atual .trilha-no::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  animation: anel 2.2s ease-out infinite;
 }
 
-.sobre-foto img {
-  width: 200px;
-  height: 200px;
-  object-fit: cover;
-  border: 1px solid var(--border-strong);
-  border-radius: 24px;
+@keyframes anel {
+  to {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+
+.trilha-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1.4rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background-color: var(--surface);
+}
+
+.trilha-card .timeline-meta {
+  margin-top: auto;
+  padding-top: 1.1rem;
 }
 
 /* =====================================================================
-   Trajetória (linha do tempo)
+   Trajetória: peças compartilhadas (logos, faculdades, duração)
    ===================================================================== */
-.timeline {
-  list-style: none;
-  position: relative;
-  padding-left: 44px;
-}
-
-.timeline::before {
-  content: '';
-  position: absolute;
-  left: 11px;
-  top: 8px;
-  bottom: 8px;
-  width: 2px;
-  background: var(--muted);
-  opacity: 0.3;
-}
-
-.timeline > li {
-  position: relative;
-  padding-bottom: 2.75rem;
-}
-
-.timeline > li:last-child {
-  padding-bottom: 0;
-}
-
-.timeline > li::before {
-  content: '';
-  position: absolute;
-  left: -44px;
-  top: 2px;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--accent) 0 42%, var(--glow) 44%);
-}
-
 .timeline-idade {
+  display: inline-block;
   color: var(--accent);
-  font-size: 0.95rem;
-  font-weight: 700;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
 }
 
 .timeline-linha {
   display: flex;
   align-items: flex-start;
-  gap: 16px;
-  margin-top: 10px;
+  gap: 1rem;
+  margin-top: 0.8rem;
 }
 
 .timeline-info {
@@ -372,16 +889,17 @@ section h2::after {
 }
 
 .timeline-info h3 {
-  font-size: 1.2rem;
+  font-size: 1.3rem;
   font-weight: 700;
-  line-height: 1.3;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
 }
 
 .timeline-info p {
   max-width: 56ch;
-  margin-top: 6px;
+  margin-top: 0.35rem;
   color: var(--muted);
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
 /* logos: cada uma dentro de um azulejo branco */
@@ -390,12 +908,12 @@ section h2::after {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 56px;
-  height: 56px;
+  width: 52px;
+  height: 52px;
   padding: 8px;
   overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: 12px;
   background: #fff;
 }
 
@@ -407,8 +925,8 @@ section h2::after {
 }
 
 .logo-tile svg {
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
   color: #1f2030;
 }
 
@@ -421,19 +939,29 @@ section h2::after {
 .faculdades {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
-  margin-top: 14px;
+  gap: 0.75rem;
+  margin-top: 1rem;
 }
 
 .faculdade {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 0.7rem;
+  padding: 0.45rem 0.9rem 0.45rem 0.45rem;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface-2);
+}
+
+.faculdade.escolhida {
+  border-color: var(--accent-borda);
 }
 
 .faculdade .logo-tile {
-  width: 48px;
-  height: 48px;
+  width: 40px;
+  height: 40px;
+  padding: 6px;
+  border-radius: 10px;
 }
 
 .faculdade strong {
@@ -450,72 +978,65 @@ section h2::after {
   opacity: 0.55;
 }
 
-.faculdade.escolhida .logo-tile {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
 .timeline-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 12px;
-}
-
-.pill {
-  display: inline-block;
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: var(--glow);
-  color: var(--accent);
-  font-size: 0.8rem;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.pill-ativo {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: rgba(60, 200, 140, 0.14);
-  color: #2fae7b;
-}
-
-.pill-ativo::before {
-  content: '';
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #3cc88c;
-  animation: pulsar 1.8s ease-in-out infinite;
-}
-
-@keyframes pulsar {
-  50% {
-    opacity: 0.35;
-  }
+  gap: 0.5rem;
+  margin-top: 1.1rem;
 }
 
 /* =====================================================================
-   Hard Skills
+   Hard Skills (grade "bento")
    ===================================================================== */
 .skills-grupos {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2rem 3rem;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1rem;
 }
 
-.skills-grupos h3 {
-  margin-bottom: 0.75rem;
-  color: var(--muted);
-  font-size: 0.95rem;
+/* os dois primeiros grupos ocupam metade da linha; os demais, um terço */
+.skills-card {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding: 1.4rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background-color: var(--surface);
+}
+
+.skills-card:nth-child(-n + 2) {
+  grid-column: span 3;
+}
+
+.skills-card--foco {
+  border-color: var(--accent-borda);
+}
+
+.skills-card-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.skills-card h3 {
+  font-size: 1.1rem;
   font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.pill-neutra {
+  border-color: var(--border-strong);
+  background: transparent;
+  color: var(--subtle);
 }
 
 .skills {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
+  gap: 0.5rem;
   list-style: none;
 }
 
@@ -523,17 +1044,18 @@ section h2::after {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.45rem 0.95rem;
+  padding: 0.4rem 0.75rem;
   border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--surface);
-  font-size: 0.92rem;
+  border-radius: 10px;
+  background: var(--surface-2);
+  font-size: 0.88rem;
   font-weight: 500;
+  transition: border-color 0.2s, transform 0.2s;
 }
 
 .skills svg {
   color: var(--accent);
-  font-size: 1.1rem;
+  font-size: 1.05rem;
 }
 
 /* =====================================================================
@@ -542,19 +1064,23 @@ section h2::after {
 .projetos-lista {
   display: flex;
   flex-direction: column;
-  gap: 1.75rem;
+  gap: 2rem;
 }
 
 .projeto-card {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  gap: 2rem;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
   align-items: center;
-  padding: 1.25rem;
+  padding: clamp(1rem, 2.5vw, 1.5rem);
   border: 1px solid var(--border);
-  border-radius: calc(var(--radius) + 4px);
-  background: var(--surface);
-  transition: border-color 0.25s;
+  border-radius: var(--radius-lg);
+  background-color: var(--surface);
+}
+
+/* alterna o lado da imagem a cada projeto */
+.projeto-card:nth-child(even) .carrossel {
+  order: 2;
 }
 
 .projeto-card--texto {
@@ -565,28 +1091,34 @@ section h2::after {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.9rem;
-  padding: 0.5rem 0.5rem 0.5rem 0;
+  gap: 1rem;
+  padding: 0.5rem;
 }
 
 .projeto-cabecalho {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem 0.75rem;
+  gap: 0.75rem;
 }
 
-.projeto-cabecalho h3 {
-  font-size: 1.35rem;
+.projeto-numero {
+  color: var(--subtle);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.projeto-info h3 {
+  margin-top: -0.25rem;
+  font-size: clamp(1.4rem, 2.4vw, 1.75rem);
   font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
 }
 
 .projeto-descricao {
   color: var(--muted);
-  font-size: 0.97rem;
-  line-height: 1.65;
+  font-size: 0.98rem;
+  line-height: 1.7;
 }
 
 .chips {
@@ -597,29 +1129,48 @@ section h2::after {
 }
 
 .chips li {
-  padding: 0.15rem 0.65rem;
-  border: 1px solid var(--border-strong);
-  border-radius: 999px;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface-2);
   color: var(--muted);
-  font-size: 0.8rem;
-  font-weight: 500;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
 }
 
 .projeto-obs {
-  padding-left: 0.75rem;
-  border-left: 3px solid var(--accent);
+  padding: 0.7rem 0.9rem;
+  border-left: 2px solid var(--accent-borda);
+  border-radius: 0 10px 10px 0;
+  background: var(--surface-2);
   color: var(--muted);
   font-size: 0.85rem;
-  font-style: italic;
 }
 
 .projeto-info .btn {
   margin-top: 0.25rem;
 }
 
-/* ---- carrossel ---- */
+/* ---- carrossel (com "moldura de navegador") ---- */
 .carrossel {
   min-width: 0;
+}
+
+.carrossel-barra {
+  display: flex;
+  gap: 6px;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--border);
+  border-bottom: 0;
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--surface-2);
+}
+
+.carrossel-barra span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--border-strong);
 }
 
 .carrossel-palco {
@@ -633,7 +1184,7 @@ section h2::after {
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: 0 0 var(--radius) var(--radius);
   background: var(--bg);
 }
 
@@ -667,10 +1218,12 @@ section h2::after {
   bottom: 0.6rem;
   display: grid;
   place-items: center;
-  width: 1.75rem;
-  height: 1.75rem;
-  border-radius: 6px;
+  width: 1.85rem;
+  height: 1.85rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
   background: var(--nav-bg);
+  backdrop-filter: blur(6px);
   color: var(--text);
   font-size: 0.75rem;
   pointer-events: none;
@@ -689,7 +1242,7 @@ section h2::after {
   background: var(--nav-bg);
   backdrop-filter: blur(6px);
   color: var(--text);
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   cursor: pointer;
   transition: opacity 0.2s, border-color 0.2s;
 }
@@ -715,13 +1268,13 @@ section h2::after {
   display: flex;
   justify-content: center;
   gap: 0.4rem;
-  margin-top: 0.75rem;
+  margin-top: 0.85rem;
 }
 
 .carrossel-ponto {
   position: relative;
-  width: 0.5rem;
-  height: 0.5rem;
+  width: 0.45rem;
+  height: 0.45rem;
   padding: 0;
   border: 0;
   border-radius: 999px;
@@ -763,8 +1316,8 @@ body:has(dialog[open]) {
 }
 
 .lightbox::backdrop {
-  background: rgba(8, 9, 13, 0.92);
-  backdrop-filter: blur(4px);
+  background: rgba(8, 9, 12, 0.92);
+  backdrop-filter: blur(6px);
 }
 
 .lightbox[open] {
@@ -790,7 +1343,7 @@ body:has(dialog[open]) {
   max-width: min(1400px, 100%);
   max-height: 100%;
   object-fit: contain;
-  border-radius: 10px;
+  border-radius: 12px;
 }
 
 .lightbox-btn {
@@ -799,7 +1352,7 @@ body:has(dialog[open]) {
   place-items: center;
   width: 2.75rem;
   height: 2.75rem;
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.08);
   color: #fff;
@@ -837,141 +1390,355 @@ body:has(dialog[open]) {
   right: 0;
   bottom: 1.25rem;
   color: rgba(255, 255, 255, 0.75);
-  font-size: 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
   text-align: center;
 }
 
 /* =====================================================================
-   Contato
+   Contato (painel central, com a mesma grade do hero)
    ===================================================================== */
-.contato-texto {
-  max-width: 52ch;
-  margin: -0.75rem 0 1.5rem;
-  color: var(--muted);
+.contato-painel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(2.5rem, 7vw, 5rem) clamp(1.25rem, 5vw, 4rem);
+  border: 1px solid var(--accent-borda);
+  border-radius: 32px;
+  background-color: var(--surface);
+  text-align: center;
+}
+
+.contato-painel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(var(--grade) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grade) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 80% at 50% 0%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 80% at 50% 0%, #000 20%, transparent 75%);
+}
+
+.contato-painel::after {
+  content: '';
+  position: absolute;
+  top: -45%;
+  left: 50%;
+  z-index: -1;
+  width: 80%;
+  aspect-ratio: 1;
+  background: radial-gradient(closest-side, var(--glow), transparent);
+  transform: translateX(-50%);
+}
+
+.contato-cabecalho {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.contato-cabecalho h2 {
+  max-width: 16ch;
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  letter-spacing: -0.035em;
+}
+
+.contato-cabecalho .secao-descricao {
+  margin-inline: auto;
+}
+
+.contato-email {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 100%;
+  padding: 0.4rem 0.4rem 0.4rem 1.1rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--bg);
+  font-family: var(--font-mono);
+}
+
+.contato-email a {
+  overflow-wrap: anywhere;
+  color: var(--text);
+  font-size: clamp(0.85rem, 2.4vw, 1.05rem);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.contato-email a:hover {
+  color: var(--accent);
+}
+
+.contato-copiar {
+  flex: none;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.95rem;
+}
+
+.contato-copiar:hover,
+.contato-copiar.copiado {
+  background: var(--accent-bg);
+  color: var(--on-accent);
+}
+
+.contato-aviso {
+  position: absolute;
+  top: -1.7rem;
+  right: 0.5rem;
+  color: var(--accent);
+  font-size: 0.75rem;
 }
 
 .contatos {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.75rem;
+  max-width: 860px;
+  margin: 2.5rem auto 0;
   list-style: none;
+  text-align: left;
 }
 
 .contatos a {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 0.6rem;
-  padding: 0.75rem 1.4rem;
+  gap: 0.9rem;
+  height: 100%;
+  padding: 1rem 1.1rem;
   border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
+  border-radius: 16px;
+  background-color: var(--bg);
   color: var(--text);
-  font-weight: 600;
   text-decoration: none;
-  transition: border-color 0.2s;
 }
 
-.contatos a:hover {
-  border-color: var(--accent);
-}
-
-.contatos svg {
+.contato-icone {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 12px;
+  background: var(--accent-soft);
   color: var(--accent);
-  font-size: 1.25rem;
+  font-size: 1.2rem;
+  transition: background 0.25s, color 0.25s;
+}
+
+.contato-textos {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.contato-textos strong {
+  font-size: 0.98rem;
+}
+
+.contato-textos small {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.contato-seta {
+  flex: none;
+  margin-left: auto;
+  color: var(--subtle);
+  transition: transform 0.2s, color 0.2s;
 }
 
 /* =====================================================================
-   Rodapé
+   Rodapé (com o nome gigante no fim da página)
    ===================================================================== */
 .rodape {
-  border-top: 1px solid var(--border);
-  padding: 1.75rem clamp(1.25rem, 4vw, 1.5rem);
+  overflow: hidden;
+  padding: 0 clamp(1rem, 4vw, 1.5rem);
 }
 
 .rodape-conteudo {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 0.75rem 1.5rem;
+  gap: 1rem 1.5rem;
   max-width: var(--largura);
   margin: 0 auto;
+  padding: 2rem 0 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.rodape-conteudo p {
+  color: var(--subtle);
+  font-size: 0.85rem;
+}
+
+.rodape-topo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   color: var(--muted);
   font-size: 0.88rem;
+  font-weight: 500;
+  text-decoration: none;
 }
 
-.rodape-conteudo a {
-  color: var(--muted);
-}
-
-.rodape-conteudo a:hover {
+.rodape-topo:hover {
   color: var(--accent);
+}
+
+.rodape-marca {
+  margin: 0 auto -0.14em;
+  background: linear-gradient(180deg, var(--border-strong), transparent 85%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 14.5vw, 12.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  text-align: center;
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* =====================================================================
+   Brilho (.spot): transição e variações
+   (fica depois dos componentes para vencer o "transition" de cada um)
+   ===================================================================== */
+.spot {
+  transition: --spot-cor 0.35s, border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+}
+
+.skills-card--foco.spot {
+  background-image:
+    radial-gradient(480px circle at var(--mx, 50%) var(--my, 50%), var(--spot-cor), transparent 45%),
+    linear-gradient(160deg, var(--accent-soft), transparent 55%);
 }
 
 /* =====================================================================
    Só em dispositivos com mouse
    ===================================================================== */
 @media (hover: hover) {
-  .projeto-card:hover {
+  .spot:hover {
+    --spot-cor: var(--spot);
     border-color: var(--border-strong);
+  }
+
+  .skills-card--foco.spot:hover,
+  .contatos a:hover {
+    border-color: var(--accent-borda);
+  }
+
+  .tile-numero:hover,
+  .trilha-card:hover,
+  .contatos a:hover {
+    transform: translateY(-3px);
+  }
+
+  .projeto-card:hover {
+    box-shadow: var(--sombra);
+  }
+
+  .tile-foto:hover img {
+    transform: scale(1.04);
+  }
+
+  .tile-foco li:hover,
+  .skills li:hover {
+    border-color: var(--accent-borda);
+    transform: translateY(-2px);
+  }
+
+  .contatos a:hover .contato-icone {
+    background: var(--accent-bg);
+    color: var(--on-accent);
+  }
+
+  .contatos a:hover .contato-seta {
+    color: var(--accent);
+    transform: translateX(3px);
+  }
+}
+
+/* Projetos empilhando ao rolar (só em telas grandes e altas o bastante) */
+@media (min-width: 961px) and (min-height: 760px) {
+  .projeto-card {
+    position: sticky;
+    top: calc(6rem + var(--i, 0) * 18px);
+    box-shadow: 0 -28px 50px -34px rgba(0, 0, 0, 0.55);
   }
 }
 
 /* =====================================================================
    Telas médias
    ===================================================================== */
-@media (max-width: 860px) {
-  .projeto-card {
+@media (max-width: 960px) {
+  .hero {
     grid-template-columns: 1fr;
-    gap: 1.25rem;
-    padding: 1rem;
+    min-height: 0;
+    padding-block: 3.5rem 3rem;
   }
 
-  .projeto-info {
-    padding: 0 0.25rem 0.5rem;
+  .hero::after {
+    inset: 40% 0 0 0;
+  }
+
+  .terminal {
+    max-width: 560px;
+  }
+
+  .projeto-card {
+    grid-template-columns: 1fr;
+  }
+
+  .projeto-card:nth-child(even) .carrossel {
+    order: 0;
   }
 
   .skills-grupos {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .skills-card,
+  .skills-card:nth-child(-n + 2) {
+    grid-column: auto;
+  }
+
+  /* número ímpar de grupos: o último ocupa a linha inteira */
+  .skills-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 }
 
 /* =====================================================================
    Celular (sempre por último)
    ===================================================================== */
-@media (max-width: 720px) {
-  .sobre-grid {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
-
-  .sobre-foto {
-    order: -1;
-  }
-
-  .sobre-foto img {
-    width: 128px;
-    height: 128px;
-    border-radius: 20px;
-  }
-}
-
-@media (max-width: 600px) {
+@media (max-width: 760px) {
   .navbar-toggle {
     display: grid;
   }
 
-  .navbar-marca {
-    gap: 0.6rem;
-  }
-
   .navbar-nav {
     position: absolute;
-    top: 100%;
+    top: calc(100% + 0.5rem);
     left: 0;
     right: 0;
     display: none;
-    border-bottom: 1px solid var(--border);
-    background: var(--bg);
+    padding: 0.4rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 16px;
+    background: var(--surface);
+    box-shadow: var(--sombra);
   }
 
   .navbar-nav.aberto {
@@ -981,26 +1748,105 @@ body:has(dialog[open]) {
 
   .navbar-links {
     flex-direction: column;
-    gap: 0;
+    gap: 0.15rem;
   }
 
   .navbar-links a {
-    display: block;
-    padding: 1rem 1.5rem;
+    padding: 0.85rem 1rem;
     font-size: 1rem;
   }
 
-  .navbar-links a::after {
-    display: none;
+  /* sobre: 2 colunas, números lado a lado */
+  .bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .navbar-links a[aria-current='true'] {
-    color: var(--accent);
+  .tile-foto,
+  .tile-bio,
+  .tile-foco,
+  .tile-fatos {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .tile-foto {
+    min-height: 340px;
+  }
+
+  .tile-numero {
+    min-height: 0;
+  }
+
+  .tile-numero:nth-child(5) {
+    grid-column: 1 / -1;
+  }
+
+  /* trajetória: trilha vertical */
+  .trilha {
+    grid-auto-flow: row;
+    grid-template-columns: 1fr;
+  }
+
+  .trilha::before {
+    top: 1.25rem;
+    bottom: 1.25rem;
+    left: calc(1.25rem - 1px);
+    right: auto;
+    width: 2px;
+    height: auto;
+    background: linear-gradient(var(--border-strong), var(--accent) 80%, transparent);
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+
+  .trilha-etapa {
+    flex-direction: row;
+    gap: 0.9rem;
+  }
+
+  .contatos {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .skills-grupos {
+    grid-template-columns: 1fr;
   }
 
   .timeline-linha {
     flex-direction: column;
-    gap: 12px;
+    gap: 0.75rem;
+  }
+
+  .terminal {
+    font-size: 0.8rem;
+  }
+
+  .rodape-conteudo {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .tile-foco ul {
+    grid-template-columns: 1fr;
+  }
+
+  .tile-fatos div {
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .tile-fatos dd {
+    text-align: left;
+  }
+}
+
+@media (max-width: 420px) {
+  .navbar-nome {
+    display: none;
   }
 }
 

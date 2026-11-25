@@ -111,6 +111,12 @@ function Carrossel({ imagens, titulo, ampliavel = true }) {
       aria-roledescription="carrossel"
       aria-label={`Telas do projeto ${titulo}`}
     >
+      <div className="carrossel-barra" aria-hidden="true">
+        <span />
+        <span />
+        <span />
+      </div>
+
       <div className="carrossel-palco">
         <div
           className="carrossel-trilho"

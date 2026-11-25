@@ -1,32 +1,86 @@
+/* =====================================================================
+   Tokens de design (escuro é o padrão; claro sobrescreve)
+   ===================================================================== */
 :root {
   color-scheme: dark;
-  --bg: #0f1117;
-  --surface: #181b24;
-  --text: #e8eaf0;
-  --muted: #9aa0b0;
-  --accent: #7c5cff;
-  --glow: rgba(124, 92, 255, 0.25);
-  --border: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.18);
-  --nav-bg: rgba(15, 17, 23, 0.85);
-  --radius: 12px;
-  --largura: 1040px;
+
+  /* superfícies */
+  --bg: #0a0c0f;
+  --surface: #11151a;
+  --surface-2: #171c22;
+
+  /* texto */
+  --text: #edeef0;
+  --muted: #9aa1ab;
+  --subtle: #6c737d;
+
+  /* acento (verde-limão) */
+  --accent: #b6f36a;
+  --accent-bg: #b6f36a;
+  --accent-bg-hover: #c8f78c;
+  --on-accent: #0a0c0f;
+  --accent-soft: rgba(182, 243, 106, 0.1);
+  --accent-borda: rgba(182, 243, 106, 0.28);
+  --glow: rgba(182, 243, 106, 0.14);
+  --spot: rgba(182, 243, 106, 0.07);
+
+  /* status */
+  --verde: #4ade80;
+  --verde-soft: rgba(74, 222, 128, 0.12);
+
+  /* linhas e efeitos */
+  --border: rgba(255, 255, 255, 0.07);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --grade: rgba(255, 255, 255, 0.04);
+  --nav-bg: rgba(17, 21, 26, 0.72);
+  --sombra: 0 24px 48px -28px rgba(0, 0, 0, 0.7);
+  --terminal-bg: #0d1014;
+
+  /* forma e ritmo */
+  --radius: 14px;
+  --radius-lg: 22px;
+  --largura: 1120px;
+
+  /* tipografia */
   --font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Bricolage Grotesque', var(--font);
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
 }
 
 :root[data-theme='light'] {
   color-scheme: light;
-  --bg: #f7f8fb;
+
+  --bg: #f5f4ef;
   --surface: #ffffff;
-  --text: #14161f;
-  --muted: #5b6172;
-  --accent: #6a4bff;
-  --glow: rgba(106, 75, 255, 0.18);
-  --border: rgba(0, 0, 0, 0.09);
-  --border-strong: rgba(0, 0, 0, 0.2);
-  --nav-bg: rgba(247, 248, 251, 0.85);
+  --surface-2: #f0efe9;
+
+  --text: #121417;
+  --muted: #545a63;
+  --subtle: #80868f;
+
+  --accent: #3d6b00;
+  --accent-bg: #b6f36a;
+  --accent-bg-hover: #a6e854;
+  --on-accent: #121417;
+  --accent-soft: rgba(61, 107, 0, 0.08);
+  --accent-borda: rgba(61, 107, 0, 0.25);
+  --glow: rgba(150, 220, 70, 0.28);
+  --spot: rgba(120, 190, 40, 0.1);
+
+  --verde: #15803d;
+  --verde-soft: rgba(21, 128, 61, 0.1);
+
+  --border: rgba(18, 20, 23, 0.08);
+  --border-strong: rgba(18, 20, 23, 0.16);
+  --grade: rgba(18, 20, 23, 0.05);
+  --nav-bg: rgba(255, 255, 255, 0.78);
+  --sombra: 0 24px 48px -30px rgba(18, 20, 23, 0.3);
+  --terminal-bg: #14181d;
 }
 
+/* =====================================================================
+   Reset e base
+   ===================================================================== */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -43,6 +97,18 @@ body {
   font-family: var(--font);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 a {
@@ -58,11 +124,16 @@ button {
   font: inherit;
 }
 
+::selection {
+  background: var(--accent-bg);
+  color: var(--on-accent);
+}
+
 /* Todas as seções compartilham a mesma largura e o mesmo ritmo vertical */
 section {
   max-width: var(--largura);
   margin: 0 auto;
-  padding: clamp(3.5rem, 8vw, 6rem) clamp(1.25rem, 4vw, 1.5rem);
+  padding: clamp(4rem, 9vw, 7rem) clamp(1rem, 4vw, 1.5rem);
 }
 
 /* Foco visível para quem navega pelo teclado */
@@ -89,8 +160,8 @@ section {
   z-index: 200;
   padding: 0.6rem 1rem;
   border-radius: 8px;
-  background: var(--accent);
-  color: #fff;
+  background: var(--accent-bg);
+  color: var(--on-accent);
   font-weight: 600;
   text-decoration: none;
 }
@@ -106,6 +177,8 @@ section {
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-delay: 0s !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
