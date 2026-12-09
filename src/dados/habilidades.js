@@ -3,10 +3,12 @@
    Os dois primeiros grupos ocupam metade da linha na grade (ver App.css). */
 import {
   FaReact, FaJs, FaJava, FaPlug, FaCloud, FaAws, FaDocker,
-  FaGitAlt, FaSyncAlt, FaToggleOn, FaCubes, FaPuzzlePiece,
+  FaGitAlt, FaGithub, FaSyncAlt, FaToggleOn, FaCubes, FaPuzzlePiece,
   FaDatabase, FaServer, FaPython, FaNode,
 } from 'react-icons/fa'
-import { SiSpringboot, SiTypescript, SiPostgresql, SiMysql } from 'react-icons/si'
+import {
+  SiSpringboot, SiSpringsecurity, SiJsonwebtokens, SiTypescript, SiPostgresql, SiMysql, SiGithubactions,
+} from 'react-icons/si'
 
 export const grupos = [
   {
@@ -16,6 +18,8 @@ export const grupos = [
       { nome: 'Java', icone: FaJava },
       { nome: 'Spring Boot', icone: SiSpringboot },
       { nome: 'API REST', icone: FaPlug },
+      { nome: 'Spring Security', icone: SiSpringsecurity },
+      { nome: 'JWT', icone: SiJsonwebtokens },
       { nome: 'WebLogic', icone: FaServer },
       { nome: 'Python', icone: FaPython },
       { nome: 'Node.js', icone: FaNode },
@@ -28,9 +32,11 @@ export const grupos = [
       { nome: 'Azure DevOps', icone: FaCloud },
       { nome: 'AWS EC2', icone: FaAws },
       { nome: 'CI/CD (pipeline)', icone: FaSyncAlt },
+      { nome: 'GitHub Actions', icone: SiGithubactions },
       { nome: 'Docker', icone: FaDocker },
       { nome: 'Feature Flag', icone: FaToggleOn },
       { nome: 'Git', icone: FaGitAlt },
+      { nome: 'GitHub', icone: FaGithub },
     ],
   },
   {
