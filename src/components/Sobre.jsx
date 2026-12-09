@@ -10,7 +10,7 @@ const fatos = [
   { rotulo: 'Base', valor: 'Zona Leste, São Paulo' },
   { rotulo: 'Formação', valor: 'Sistemas de Informação · SPTech' },
   { rotulo: 'Atualmente', valor: 'Estagiário na Vivo' },
-  { rotulo: 'Cursos', valor: '10 certificações na Alura' },
+  { rotulo: 'Cursos', valor: '15 certificações (Alura, Hashtag e SCRUMstudy)' },
 ]
 
 const focos = [
