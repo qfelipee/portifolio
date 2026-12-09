@@ -8,10 +8,23 @@ import printVeigh from '../assets/veigh-home.webp'
 import printVeigh2 from '../assets/veigh-eu.webp'
 import juhome from '../assets/ju-home.webp'
 import fesonho from '../assets/fe-sonho.webp'
+import printRespire from '../assets/respire-inicio.webp'
+import printRespire2 from '../assets/respire-enfermeiro.webp'
+import printRespire3 from '../assets/respire-painel.webp'
 
 /* ---------- EDITE AQUI ----------
    contexto: 'Cliente real' entra na contagem de clientes do Sobre. */
 export const projetos = [
+  {
+    titulo: 'Respire: App de Saúde Mental',
+    contexto: 'Cliente real',
+    descricao:
+      'App web instalável (PWA) para cuidar da saúde mental no dia a dia: diário emocional privado, hábitos, sons de meditação, medicamentos e dúvidas para um enfermeiro que acompanha dentro do app. Nasceu de uma necessidade real e está em produção, com três planos e um painel para o enfermeiro. Por lidar com dados de saúde (LGPD), o diário nunca é visível ao enfermeiro, e isso é garantido por teste automatizado. Fui responsável pela modelagem de dados, pelo back-end, pelo front-end e pelo deploy.',
+    tecnologias: ['React', 'TypeScript', 'Java', 'Spring Boot', 'MySQL', 'Docker', 'Railway', 'Vercel'],
+    imagens: [printRespire, printRespire2, printRespire3],
+    demo: 'https://frontend-saudemental.vercel.app',
+    obs: 'As telas acima usam dados fictícios.',
+  },
   {
     titulo: 'Agape: Gestão Financeira para Igreja',
     contexto: 'Cliente real',
