@@ -4,10 +4,10 @@
 import {
   FaReact, FaJs, FaJava, FaPlug, FaCloud, FaAws, FaDocker,
   FaGitAlt, FaGithub, FaSyncAlt, FaToggleOn, FaCubes, FaPuzzlePiece,
-  FaDatabase, FaServer, FaPython, FaNode,
+  FaDatabase, FaServer, FaPython, FaNode, FaSitemap,
 } from 'react-icons/fa'
 import {
-  SiSpringboot, SiSpringsecurity, SiJsonwebtokens, SiTypescript, SiPostgresql, SiMysql, SiGithubactions,
+  SiSpringboot, SiHibernate, SiSpringsecurity, SiJsonwebtokens, SiTypescript, SiPostgresql, SiMysql, SiGithubactions,
 } from 'react-icons/si'
 
 export const grupos = [
@@ -18,6 +18,7 @@ export const grupos = [
       { nome: 'Java', icone: FaJava },
       { nome: 'Spring Boot', icone: SiSpringboot },
       { nome: 'API REST', icone: FaPlug },
+      { nome: 'Spring Data JPA', icone: SiHibernate },
       { nome: 'Spring Security', icone: SiSpringsecurity },
       { nome: 'JWT', icone: SiJsonwebtokens },
       { nome: 'WebLogic', icone: FaServer },
@@ -45,6 +46,7 @@ export const grupos = [
     itens: [
       { nome: 'Microsserviços', icone: FaCubes },
       { nome: 'Micro front-ends', icone: FaPuzzlePiece },
+      { nome: 'POO e SOLID', icone: FaSitemap },
     ],
   },
   {
