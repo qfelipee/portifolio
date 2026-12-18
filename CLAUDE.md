@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Visão geral
 
-Portfólio pessoal de Felipe Ferraz: SPA de página única em React 19 + Vite 8, JavaScript puro (sem TypeScript), sem roteador e sem framework de CSS. Deploy na Vercel (`https://felipeferrazdev-portifolio.vercel.app/`). Todo o conteúdo, os nomes de componentes, as variáveis e os comentários estão em **português**; mantenha esse padrão.
+Portfólio pessoal de Felipe Ferraz: SPA de página única em React 19 + Vite 8, JavaScript puro (sem TypeScript), sem roteador e sem framework de CSS. Deploy na Vercel (`https://felipeferraz.vercel.app/`). Todo o conteúdo, os nomes de componentes, as variáveis e os comentários estão em **português**; mantenha esse padrão.
 
 ## Comandos
 
