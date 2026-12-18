@@ -26,11 +26,11 @@ export const projetos = [
     obs: 'As telas acima usam dados fictícios.',
   },
   {
-    titulo: 'Agape: Gestão Financeira para Igreja',
+    titulo: 'Ágape: Gestão Financeira para Igreja',
     contexto: 'Cliente real',
     descricao:
       'Sistema full-stack de gestão financeira criado a partir de uma necessidade real: a igreja controlava entradas e saídas manualmente, o que dificultava a gestão, a visão de longo prazo e a geração de insights. Desenvolvido do zero, com gerenciamento de permissões, entradas e saídas e dashboards comparativos.',
-    tecnologias: ['React', 'Java', 'Spring Boot', 'SQL', 'Railway', 'Vercel'],
+    tecnologias: ['React', 'Java', 'Spring Boot', 'Spring Security', 'MySQL', 'Railway', 'Vercel'],
     imagens: [printAgape, printAgape2],
     // Sistema interno: as telas ficam só na miniatura (sem ampliar), para não expor detalhes como URL e logotipo.
     // Para liberar a ampliação, troque por `ampliavel: true` (ou apague esta linha).

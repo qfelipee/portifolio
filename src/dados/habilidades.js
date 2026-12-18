@@ -7,7 +7,7 @@ import {
   FaDatabase, FaServer, FaPython, FaNode, FaSitemap,
 } from 'react-icons/fa'
 import {
-  SiSpringboot, SiHibernate, SiSpringsecurity, SiJsonwebtokens, SiTypescript, SiPostgresql, SiMysql, SiGithubactions,
+  SiSpringboot, SiHibernate, SiSpringsecurity, SiJsonwebtokens, SiTypescript, SiPostgresql, SiMysql, SiGithubactions, SiRedis,
 } from 'react-icons/si'
 
 export const grupos = [
@@ -53,9 +53,10 @@ export const grupos = [
     titulo: 'Bancos de dados',
     foco: true,
     itens: [
-      { nome: 'SQL', icone: SiMysql },
-      { nome: 'Oracle SQL', icone: FaDatabase },
+      { nome: 'Oracle', icone: FaDatabase },
+      { nome: 'MySQL', icone: SiMysql },
       { nome: 'PostgreSQL', icone: SiPostgresql },
+      { nome: 'Redis', icone: SiRedis },
     ],
   },
   {
